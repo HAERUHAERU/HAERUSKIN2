@@ -5,7 +5,7 @@
 A meter skin for ACT OverlayPlugin in Final Fantasy XIV.
 It shows your party's DPS and HPS as simple rows, one per player.
 
-> 🚀 Need more features? Try Haeru's **[HaeruBoard](https://haeruhaeru.github.io/HaeruBoard/)** overlay skin.
+> 🚀 Need more features? Try Haeru's **[HaeruBoard](https://github.com/HAERUHAERU/HaeruBoard)** overlay skin.
 
 ## Installation
 

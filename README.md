@@ -5,7 +5,7 @@
 파이널판타지 14용 ACT OverlayPlugin 미터기 스킨입니다.
 파티의 DPS · HPS를 한 줄씩 간단하게 보여 줍니다.
 
-> 🚀 더 많은 기능이 필요하다면, 해루의 **[HaeruBoard](https://haeruhaeru.github.io/HaeruBoard/)** 오버레이 스킨을 사용해보세요.
+> 🚀 더 많은 기능이 필요하다면, 해루의 **[HaeruBoard](https://github.com/HAERUHAERU/HaeruBoard)** 오버레이 스킨을 사용해보세요.
 
 ## 설치 방법
 
