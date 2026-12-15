@@ -47,3 +47,10 @@ If the overlay looks blank or broken right after an update, click **Reload overl
 | `js/lang.js` | Text, themes, column list |
 | `css/style.css` | Styles (including themes, graph styles, opacity) |
 | `shared/` | Job data, icons and the shared core copied from HaeruBoard |
+
+## License
+
+[MIT](LICENSE). You may use, modify and redistribute it freely; please keep the copyright and license notice.
+
+- `shared/fonts/roboto-condensed*` is under the SIL Open Font License 1.1 (`shared/fonts/LICENSE-roboto-condensed.txt`).
+- FINAL FANTASY XIV names, job icons and other game assets are © SQUARE ENIX CO., LTD. and are not covered by the MIT License.

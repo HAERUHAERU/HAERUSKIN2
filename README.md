@@ -49,3 +49,10 @@ https://haeruhaeru.github.io/HAERUSKIN2/
 | `js/lang.js` | 문구 · 테마 · 열 목록 |
 | `css/style.css` | 모양 (테마 · 그래프 · 투명도 포함) |
 | `shared/` | HaeruBoard에서 복사한 직업 데이터 · 아이콘 · 공용 코어 |
+
+## 라이선스
+
+[MIT](LICENSE). 자유롭게 쓰고 고치고 배포할 수 있습니다. 저작권 표시와 라이선스 문구만 남겨 주세요.
+
+- `shared/fonts/roboto-condensed*`는 SIL Open Font License 1.1을 따릅니다 (`shared/fonts/LICENSE-roboto-condensed.txt`).
+- FINAL FANTASY XIV의 이름 · 직업 아이콘 등 게임 관련 자료의 권리는 SQUARE ENIX에 있으며 MIT 라이선스 대상이 아닙니다.
