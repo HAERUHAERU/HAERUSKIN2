@@ -219,7 +219,7 @@ th {
 }
 
 .divider {
-    height: 1px;
+    height: var(--divider-h, 1px);
     overflow: hidden;
 }
 
@@ -229,7 +229,7 @@ th {
 .pet {
     position: absolute;
     width: 100%;
-    height: 2.2rem;
+    height: var(--row-h, 2.2rem);
     z-index: 3;
     transform-origin: left;
 }
@@ -249,14 +249,15 @@ th {
 .bar {
     position: absolute;
     width: 100%;
-    height: 2.2rem;
+    height: var(--row-h, 2.2rem);
     z-index: 2;
     transform-origin: left;
 }
 
+/* 줄 높이 · 구분선 두께: js/app.js가 화면 픽셀에 맞춘 값을 --row-h · --divider-h로 넣는다 (줄마다 선 굵기가 같게) */
 .barBg {
     z-index: 1;
-    height: 2.2rem;
+    height: var(--row-h, 2.2rem);
     background: rgba(26, 26, 26, 1);
 }
 
@@ -426,8 +427,8 @@ th {
 [data-graph="3"] .row .pet,
 [data-graph="3"] .row .oh,
 [data-graph="3"] .row .ds {
-    height: 1px;
-    margin-top: 2.2rem;
+    height: var(--divider-h, 1px);
+    margin-top: var(--row-h, 2.2rem);
 }
 
 .historyRow .barBg {

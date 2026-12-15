@@ -117,6 +117,9 @@
         dom.root.dataset.theme = theme;
         dom.root.dataset.graph = getSetting('graph');
         dom.root.style.fontSize = lang.size[getSetting('size')];
+        // 줄 높이 · 구분선을 화면 픽셀에 맞춘다 (글자 크기를 바꾼 다음에 잰다)
+        dom.root.style.setProperty('--row-h', HaeruCore.snapRem(2.2) + 'px');
+        dom.root.style.setProperty('--divider-h', HaeruCore.snapPx(1) + 'px');
         dom.root.style.setProperty('--bg', backgroundColor(theme, opacity));
         dom.root.style.setProperty('--accent', lang.thema[theme].color);
         dom.root.style.setProperty('--bar-opacity', opacity * 0.2);
@@ -594,6 +597,7 @@
 
     loadSettings();
     applyAppearance();
+    HaeruCore.onPixelRatioChange(applyAppearance);
     applyLanguage();
     bindEvents();
     showView(savedTab());
