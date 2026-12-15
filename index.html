@@ -1,9 +1,12 @@
+<!DOCTYPE html>
 <html>
 
 <head>
     <meta charset="utf-8">
     <title>[FFXIV] HAERUSKIN 2</title>
-    <link rel="stylesheet" type="text/css" href="css/Haeru.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css?v=2026-12-15">
+    <!-- 머리글 글꼴: 스킨 안의 파일 (HaeruBoard `pnpm skins:sync`가 shared/fonts/에 넣는다) -->
+    <link rel="stylesheet" href="shared/fonts/roboto-condensed.css?v=2026-12-15">
 </head>
 
 <body>
@@ -14,31 +17,25 @@
                     <td id="data">
                         <div></div>
                     </td>
-                    <td id="screenshot" onclick="Button(this.id)">
-                        <img src="images/ui/camera.svg" />
-                        <input type="checkbox" /></td>
-                    <td id="end" onclick="Button(this.id)">
+                    <td id="screenshot">
+                        <img src="images/ui/camera.svg" /></td>
+                    <td id="end">
                         <img src="images/ui/timer.svg" /></td>
-                    <td id="history" onclick="viewTab(this.id, 0); Button(this.id)">
-                        <img src="images/ui/history.svg" />
-                        <input type="checkbox" /></td>
-                    <td id="menu" onclick="Button(this.id)">
-                        <img src="images/ui/menu.svg" />
-                        <input type="checkbox" checked="true" /></td>
+                    <td id="history">
+                        <img src="images/ui/history.svg" /></td>
+                    <td id="menu">
+                        <img src="images/ui/menu.svg" /></td>
                 </tr>
             </table>
             <div id="Header">
                 <div id="DPSHeader">
-                    <div id="DPSoldHeader"></div>
                 </div>
                 <div id="HPSHeader">
-                    <div id="HPSoldHeader"></div>
                 </div>
                 <div id="BMHeader">
-                    <div id="BMoldHeader"></div>
                 </div>
                 <div id="historyHeader" style="display: none;">
-                    <table class="tableheader">
+                    <table class="tableHeader">
                         <tr>
                             <td class="cell_0">View</Td>
                             <td class="cell_1">Name</Td>
@@ -50,7 +47,7 @@
                     </table>
                 </div>
                 <div id="editHeader" style="display: none;">
-                    <table class="tableheader">
+                    <table class="tableHeader">
                         <tr>
                             <td class="cell_1">
                             </Td>
@@ -65,70 +62,66 @@
         <div id="wrap">
             <table id="menuTable" style="display: none;">
                 <tr>
-                    <td id="DPS" onclick="viewTab(this.id, 0)">
+                    <td id="DPS">
                         <img/>
                         <br>
                         <div></div>
                     </td>
-                    <td id="HPS" onclick="viewTab(this.id, 0)">
+                    <td id="HPS">
                         <img/>
                         <br>
                         <div></div>
                     </td>
-                    <td id="BM" onclick="viewTab(this.id, 0)">
+                    <td id="BM">
                         <img/>
                         <br>
                         <div></div>
                     </td>
-                    <td id="edit" onclick="viewTab(this.id, 0)">
-                        <img/>
-                        <br>
-                        <div></div>
-                    </td>
-                </tr>
-                <tr>
-                    <td id="size" onclick="Button(this.id, 5)">
-                        <img/>
-                        <br>
-                        <div></div>
-                    </td>
-                    <td id="thema" onclick="Button(this.id, 7)">
-                        <img/>
-                        <br>
-                        <div></div>
-                    </td>
-                    <td id="graph" onclick="Button(this.id, 3)">
-                        <img/>
-                        <br>
-                        <div></div>
-                    </td>
-                    <td id="opacity" onclick="Button(this.id, 5)">
+                    <td id="edit">
                         <img/>
                         <br>
                         <div></div>
                     </td>
                 </tr>
                 <tr>
-                    <td id="lang" onclick="Button(this.id)">
-                        <input type="checkbox" />
+                    <td id="size">
                         <img/>
                         <br>
                         <div></div>
                     </td>
-                    <td id="number" onclick="Button(this.id)">
-                        <input type="checkbox" />
+                    <td id="thema">
                         <img/>
                         <br>
                         <div></div>
                     </td>
-                    <td id="pets" onclick="Button(this.id)">
-                        <input type="checkbox" />
+                    <td id="graph">
                         <img/>
                         <br>
                         <div></div>
                     </td>
-                    <td id="name" onclick="Button(this.id)">
-                        <input type="checkbox" />
+                    <td id="opacity">
+                        <img/>
+                        <br>
+                        <div></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td id="lang">
+                        <img/>
+                        <br>
+                        <div></div>
+                    </td>
+                    <td id="number">
+                        <img/>
+                        <br>
+                        <div></div>
+                    </td>
+                    <td id="pets">
+                        <img/>
+                        <br>
+                        <div></div>
+                    </td>
+                    <td id="name">
                         <img/>
                         <br>
                         <div></div>
@@ -137,16 +130,12 @@
             </table>
             <div id="Body">
                 <div id="DPSBody">
-                    <div id="DPSoldBody"></div>
                 </div>
                 <div id="HPSBody">
-                    <div id="HPSoldBody"></div>
                 </div>
                 <div id="BMBody">
-                    <div id="BMoldBody"></div>
                 </div>
                 <div id="historyBody">
-                    <div id="historyoldBody"></div>
                 </div>
                 <div id="editBody">
                 </div>
@@ -154,11 +143,12 @@
             <div id="toast"></div>
         </div>
     </div>
-    <script src="js/jquery-2.1.1.min.js" type="text/javascript"></script>
     <script type="text/javascript" src="https://ngld.github.io/OverlayPlugin/assets/shared/common.min.js"></script>
-    <script src="js/HAERU_CORE.js" type="text/javascript"></script>
-    <script src="js/lang.js" type="text/javascript"></script>
-    <script src="js/Haeru.js" type="text/javascript"></script>
+    <script src="shared/jobs.js?v=2026-12-15" type="text/javascript"></script>
+    <script src="shared/haeru-core.js?v=2026-12-15" type="text/javascript"></script>
+    <script src="js/combat-rows.js?v=2026-12-15" type="text/javascript"></script>
+    <script src="js/lang.js?v=2026-12-15" type="text/javascript"></script>
+    <script src="js/app.js?v=2026-12-15" type="text/javascript"></script>
 
 </body>
 

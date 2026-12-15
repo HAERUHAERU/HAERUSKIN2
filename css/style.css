@@ -1,0 +1,495 @@
+@charset "UTF-8";
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: '맑은 고딕', 'Segoe UI', sans-serif;
+    -webkit-transition: .15s;
+    background: rgba(0, 0, 0, .01);
+    width: 100%;
+    height: 100%;
+}
+
+html,
+body {
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* 내용 영역(#wrap)의 % 높이가 창 높이를 기준으로 하도록 */
+body,
+#zone {
+    height: 100%;
+}
+
+/* 칸 안 아이콘 아래에 글자 기준선 여백이 생기지 않도록 (줄 높이 · 아이콘 위치를 그대로) */
+td img {
+    vertical-align: middle;
+}
+
+/* 아이콘만 있는 칸(직업 · 상단 버튼)은 칸 높이 한가운데에 정확히 */
+td > img:only-child {
+    display: block;
+    margin: 0 auto;
+}
+
+ ::-webkit-scrollbar,
+scrollbar {
+    width: 0;
+    height: 0;
+}
+
+div,
+.quantity input {
+    -ms-user-select: none;
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    vertical-align: middle;
+}
+
+table,
+td,
+tr,
+tbody,
+th {
+    padding: 0;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+
+/* animate */
+
+.animated {
+    -webkit-animation-duration: .25s;
+    animation-duration: .25s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale3d(1, 1, 1);
+    }
+    50% {
+        transform: scale3d(1.25, 1.25, 1.25);
+    }
+    to {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+.pulse {
+    animation-name: pulse;
+}
+
+@-webkit-keyframes slideInDown {
+    from {
+        -webkit-transform: translate3d(0, -100%, 0);
+        transform: translate3d(0, -100%, 0);
+        visibility: visible;
+    }
+    to {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        -webkit-transform: translate3d(0, -100%, 0);
+        transform: translate3d(0, -100%, 0);
+        visibility: visible;
+    }
+    to {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.slideInDown {
+    -webkit-animation-name: slideInDown;
+    animation-name: slideInDown;
+}
+
+
+/* Title Bar */
+
+.nav {
+    position: fixed;
+    width: 100%;
+    height: 3.5rem;
+    background: var(--bg, #1a1a1a);
+    z-index: 10;
+}
+
+.navbar-fixed {
+    height: 4.9rem;
+    position: relative;
+    z-index: 997;
+}
+
+.menu-open .navbar-fixed {
+    height: 3.4rem;
+}
+
+.menu-open #wrap {
+    height: calc(100% - 3.3rem);
+}
+
+#menu:hover,
+#end:hover,
+#history:hover,
+#screenshot:hover,
+.tableBody.edit td.cell_2:hover {
+    background: rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+#data {
+    padding: 0 1rem;
+    white-space: nowrap;
+    text-overflow: clip;
+    overflow: hidden;
+    color: #fff;
+    font-size: 1.2rem;
+    text-shadow: 0 0 .3rem #000;
+    cursor: move;
+}
+
+#menu,
+#end,
+#screenshot,
+#history {
+    width: 4.5rem;
+    text-align: center;
+    padding: 0;
+}
+
+.nav img {
+    width: 2rem;
+}
+
+
+/* main Table */
+
+/* 내용 영역 = 창 - 상단 막대 (막대보다 0.1rem 덜 뺀다) */
+#wrap {
+    height: calc(100% - 4.8rem);
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+#menuTable {
+    top: 0;
+    z-index: 9;
+    color: #fff;
+    text-align: center;
+    table-layout: fixed;
+    width: 100%;
+    height: 99%;
+}
+
+#menuTable td {
+    width: 25%;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: solid 1px #1a1a1a;
+    border-left: solid 1px #1a1a1a;
+    border-right: solid 1px #1a1a1a;
+}
+
+#menuTable td:hover {
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+}
+
+#menuTable td div {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#menuTable td img {
+    width: 8rem;
+}
+
+.divider {
+    height: 1px;
+    overflow: hidden;
+}
+
+/* 막대 위 조각: 막대 오른쪽 끝부터 왼쪽으로 쌓는다 (위치 · 길이는 js/app.js의 transform) */
+.ds,
+.oh,
+.pet {
+    position: absolute;
+    width: 100%;
+    height: 2.2rem;
+    z-index: 3;
+    transform-origin: left;
+}
+
+.ds {
+    background: #4dd0e1;
+}
+
+.oh {
+    background: #ef5350;
+}
+
+.pet {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.bar {
+    position: absolute;
+    width: 100%;
+    height: 2.2rem;
+    z-index: 2;
+    transform-origin: left;
+}
+
+.barBg {
+    z-index: 1;
+    height: 2.2rem;
+    background: rgba(26, 26, 26, 1);
+}
+
+.tableHeader {
+    position: absolute;
+    width: 100%;
+    top: 3.5rem;
+    height: 1.4rem;
+    color: #bdbdbd;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tableHeader td {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 1.1rem;
+    /* 머리글 높이(1.4rem)에 딱 맞춘다. 넘치면 첫 줄 위에 1px 겹쳐 진한 선이 생긴다 */
+    line-height: 1.4rem;
+}
+
+.tableBody {
+    position: absolute;
+    z-index: 4;
+    width: 100%;
+    color: #fff;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tableBody td {
+    text-shadow: 0 0 .3rem #000;
+    font-size: 1.2rem;
+    height: 2.1rem;
+}
+
+.tableBody td img {
+    width: 2rem;
+}
+
+#YOU .tableBody td,
+.myPet .tableBody td {
+    font-weight: bold;
+}
+
+.title {
+    font-weight: bold;
+    margin-bottom: .2rem;
+}
+
+.ex {
+    color: #cccccc;
+    font-size: 1.1rem
+}
+
+.tableBody.edit td {
+    height: 5rem;
+}
+
+.tableBody.edit .cell_1 {
+    width: calc(100% - 12rem);
+    padding-left: 1rem;
+    overflow: visible;
+    white-space: pre;
+    text-overflow: ellipsis;
+}
+
+.editbg {
+    height: 5rem;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+
+/* Cell */
+
+.cell_0,
+.cell_1,
+.cell_2,
+.cell_3,
+.cell_4,
+.cell_5 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    text-align: center;
+    vertical-align: middle;
+    table-layout: fixed;
+}
+
+.cell_0 {
+    width: 2.5rem;
+}
+
+.cell_1 {
+    width: 100%;
+    text-align: left;
+    padding-left: .2rem
+}
+
+.cell_2 {
+    width: 5.5rem;
+}
+
+.cell_3 {
+    width: 6.5rem;
+}
+
+.cell_4 {
+    width: 12rem;
+    padding-left: .5rem;
+    text-align: left;
+}
+
+.cell_5 {
+    width: 4rem;
+}
+
+
+/* 화면 상태 · 테마 (js/app.js가 <html>에 붙이는 값)
+   --bg: 상단 막대 · 머리글 바탕, --accent: 테마 색
+   --bar-opacity · --bar-bg-opacity: 투명도 설정
+   data-theme: 1 소울 크리스탈, 3 역할, 4 민트초코, 5 임금님의 ACT, 7 무지개
+   data-graph: 1 바, 2 그라데이션, 3 언더라인 */
+
+/* 머리글은 표와 칸에 바탕을 두 겹 깔아 상단 막대보다 진하게 (원래 모양) */
+.tableHeader,
+.tableHeader td {
+    background: var(--bg);
+}
+
+/* 상단 막대에 마우스를 올리거나 메뉴를 열면 진하게 */
+.nav:hover,
+.nav:hover ~ #Header .tableHeader,
+.menu-open .nav {
+    background: rgba(26, 26, 26, 1);
+}
+
+#data font,
+#menuTable td div {
+    color: var(--accent);
+}
+
+/* 오른쪽 아래 크기 조절 손잡이 (메뉴를 열면 숨김) */
+#zone {
+    background: url(../images/handle.svg) bottom right / 1rem 1rem no-repeat fixed;
+}
+
+.menu-open #zone,
+[data-theme="5"] #zone {
+    background: transparent;
+}
+
+.row .bar,
+.row .pet,
+.row .oh,
+.row .ds {
+    opacity: var(--bar-opacity);
+    /* 길이 · 위치는 transform으로만 바꾼다 (레이아웃을 다시 계산하지 않는다) */
+    transition: transform .4s ease-in-out;
+}
+
+.row .barBg {
+    opacity: var(--bar-bg-opacity);
+}
+
+[data-graph="3"] .row .bar,
+[data-graph="3"] .row .pet,
+[data-graph="3"] .row .oh,
+[data-graph="3"] .row .ds {
+    height: 1px;
+    margin-top: 2.2rem;
+}
+
+.historyRow .barBg {
+    background: var(--bg);
+}
+
+.historyRow:hover .barBg {
+    background: var(--accent);
+}
+
+/* 임금님의 ACT: 막대 없이 글자 색만 */
+[data-theme="5"] .row .pet,
+[data-theme="5"] .row .oh,
+[data-theme="5"] .row .ds,
+[data-theme="5"] .row .barBg {
+    background: transparent;
+}
+
+[data-theme="5"] #Body .divider {
+    background: rgba(255, 255, 255, .1);
+}
+
+[data-theme="5"] .row td.DPS,
+[data-theme="5"] .row td.HPS {
+    color: #68efad;
+}
+
+[data-theme="5"] .row td.Death {
+    color: #ff5252;
+}
+
+[data-theme="5"] #YOU .tableBody td,
+[data-theme="5"] .myPet .tableBody td {
+    color: #EEFF41;
+}
+
+[data-theme="7"] .row .barBg {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+
+/* Toast */
+
+#toast {
+    position: fixed;
+    bottom: 3rem;
+    left: 50%;
+    padding: 1.5rem 2rem;
+    transform: translate(-50%, 10rem);
+    border-radius: 3rem;
+    overflow: hidden;
+    font-size: 1.4rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s, visibility .5s, transform .5s;
+    background: rgba(0, 0, 0, .35);
+    color: #fff;
+    z-index: 10000;
+}
+
+#toast.reveal {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0)
+}

@@ -1,11 +1,23 @@
-lang = {
+// 버전(배포한 날, YYYY-MM-DD) = index.html이 이 파일을 부를 때 붙인 ?v= 값. 배포할 때는 index.html의 ?v=만 바꾼다
+// (?v=는 옛 파일이 캐시에 남아 새 파일과 섞이는 것도 막는다)
+const SKIN_VERSION = new URL(document.currentScript.src).searchParams.get('v');
+
+// 날짜는 스킨에서 고른 언어의 형식으로 쓴다 (한국어 2026. 12. 14., 영어 12/14/2026).
+// 브라우저 기본값은 쓸 수 없다: OverlayPlugin은 Windows 지역(ko-KR)으로 CEF 언어 파일을 찾는데
+// 파일 이름은 ko.pak이라 못 찾고 en-US로 연다 (HtmlRenderer/Renderer.cs)
+const versionDate = (locale) => {
+    const [y, m, d] = SKIN_VERSION.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(locale);
+};
+
+const lang = {
     DPS: '',
     HPS: '',
     BM: '',
     edit: '',
     data: {
-        kr: '[20220604] 해루스킨 2 by 해루@모그리',
-        en: '[20220604] HAERUSKIN 2 by KR/HAERU@Moogle'
+        kr: '[' + versionDate('ko') + '] 해루스킨 2 by 해루@모그리',
+        en: '[' + versionDate('en-US') + '] HAERUSKIN 2 by KR/HAERU@Moogle'
     },
     size: {
         1: '55.5%',
@@ -31,11 +43,7 @@ lang = {
             en: 'Soul Crystal',
             color: '#4FC3F7'
         },
-        2: {
-            kr: '파스텔',
-            en: 'Pastel',
-            color: '#FFAB91'
-        },
+        // 2: 파스텔(Pastel) 제거됨. 기존 사용자의 저장값을 지키려고 나머지 번호는 그대로 둠
         3: {
             kr: '역할',
             en: 'Role',
@@ -51,11 +59,7 @@ lang = {
             en: 'The Emperor\'s ACT',
             color: '#B39DDB'
         },
-        6: {
-            kr: '벚꽃엔딩',
-            en: 'Cherry Blossom',
-            color: '#fa86c3'
-        },
+        // 6: 벚꽃엔딩(Cherry Blossom) 제거됨. 기존 무지개 사용자의 저장값을 지키려고 7번은 그대로 둠
         7: {
             kr: '무지개',
             en: 'Rainbow',
