@@ -1,4 +1,5 @@
 # HAERUSKIN 2
+<img alt="image" src="https://github.com/user-attachments/assets/6368566f-e6c5-4c89-9f73-6b9c4466e642" />
 
 **한국어** | [English](./README.en.md)
 
