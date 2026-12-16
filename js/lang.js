@@ -43,7 +43,12 @@ const lang = {
             en: 'Soul Crystal',
             color: '#4FC3F7'
         },
-        // 2: 파스텔(Pastel) 제거됨. 기존 사용자의 저장값을 지키려고 나머지 번호는 그대로 둠
+        // 2: 파스텔. 색은 직업 색에서 계산한다 (app.js pastelOf)
+        2: {
+            kr: '파스텔',
+            en: 'Pastel',
+            color: '#FFAB91'
+        },
         3: {
             kr: '역할',
             en: 'Role',

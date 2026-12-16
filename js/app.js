@@ -12,7 +12,7 @@
     /** 라벨이 언어와 상관없는 설정 (lang.js에서 값이 바로 글자) */
     const PLAIN_LABEL_SETTINGS = ['size', 'opacity', 'lang'];
 
-    const THEME = { MINT_CHOCO: '4', EMPEROR: '5', RAINBOW: '7' };
+    const THEME = { PASTEL: '2', MINT_CHOCO: '4', EMPEROR: '5', RAINBOW: '7' };
     const GRAPH = { GRADIENT: '2' };
     const NO_BAR_COLOR = '#353535';
     const RAINBOW = 'red, orange , yellow, green, cyan, blue, violet';
@@ -83,7 +83,7 @@
     function loadSettings() {
         if (!getSetting('list')) setSetting('list', JSON.stringify(lang.elements));
         state.columns = JSON.parse(getSetting('list'));
-        // 없어진 테마(2 파스텔, 6 벚꽃엔딩)를 쓰던 사용자는 기본 테마(소울 크리스탈)로 전환
+        // 없어진 테마(6 벚꽃엔딩)를 쓰던 사용자는 기본 테마(소울 크리스탈)로 전환
         if (getSetting('thema') && !lang.thema[getSetting('thema')]) setSetting('thema', DEFAULT_SETTINGS.thema);
         for (const key of Object.keys(DEFAULT_SETTINGS)) {
             if (!getSetting(key)) setSetting(key, DEFAULT_SETTINGS[key]);
@@ -106,6 +106,7 @@
     function backgroundColor(theme, opacity) {
         const alpha = opacity * 0.25 - 0.25;
         if (theme == THEME.EMPEROR) return 'rgba(26,26,26,0)';
+        if (theme == THEME.PASTEL) return 'rgba(255,255,255,0.1)';
         if (theme == THEME.RAINBOW) return 'rgba(0,0,0,0.1)';
         if (theme == THEME.MINT_CHOCO) return `rgba(54,30,17,${alpha})`;
         return `rgba(26,26,26,${alpha})`;
@@ -126,10 +127,50 @@
         dom.root.style.setProperty('--bar-bg-opacity', opacity * 0.25 - 0.25);
     }
 
-    /** 막대 색: 소울 크리스탈은 직업 색, 역할은 역할 색 (HaeruBoard와 같은 색, shared/jobs.js) */
+    /* ---------------- 파스텔 (직업 색에서 계산) ---------------- */
+
+    // 파스텔 밝기 · 채도. 따로 색표를 두지 않고 직업 색(shared/jobs.js)에서 만든다: 직업 색이 바뀌거나 새 직업이 생겨도 따라간다.
+    // 밝기는 모든 직업을 같게 맞춘다 (흰 글자가 어느 직업에서나 같은 만큼 읽힌다)
+    const PASTEL_LIGHTNESS = 0.76;
+    const PASTEL_CHROMA_SCALE = 0.65;
+    const PASTEL_CHROMA_MAX = 0.11;
+    const pastelCache = new Map();
+
+    /** #rrggbb → 파스텔 #rrggbb. OKLCH(사람 눈에 밝기가 고른 색 공간)에서 색상은 두고 밝기를 맞추고 채도를 낮춘다 */
+    function pastelOf(hex) {
+        if (pastelCache.has(hex)) return pastelCache.get(hex);
+        const lin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        const gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+        const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+        const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+        const C = Math.min(Math.hypot(A, B) * PASTEL_CHROMA_SCALE, PASTEL_CHROMA_MAX);
+        const H = Math.atan2(B, A);
+        const L = PASTEL_LIGHTNESS;
+        const a = C * Math.cos(H);
+        const bb = C * Math.sin(H);
+        const l2 = Math.pow(L + 0.3963377774 * a + 0.2158037573 * bb, 3);
+        const m2 = Math.pow(L - 0.1055613458 * a - 0.0638541728 * bb, 3);
+        const s2 = Math.pow(L - 0.0894841775 * a - 1.2914855480 * bb, 3);
+        const rgb = [
+            4.0767416621 * l2 - 3.3077115913 * m2 + 0.2309699292 * s2,
+            -1.2684380046 * l2 + 2.6097574011 * m2 - 0.3413193965 * s2,
+            -0.0041960863 * l2 - 0.7034186147 * m2 + 1.7076147010 * s2,
+        ];
+        const out = '#' + rgb.map((v) => Math.round(Math.min(1, Math.max(0, gam(v))) * 255).toString(16).padStart(2, '0')).join('');
+        pastelCache.set(hex, out);
+        return out;
+    }
+
+    /** 막대 색: 소울 크리스탈은 직업 색, 파스텔은 직업 색을 옅게, 역할은 역할 색 (HaeruBoard와 같은 색, shared/jobs.js) */
     function barColor(job, mine) {
+        const jobColor = HaeruCore.color(HaeruCore.baseJob(job));
         switch (getSetting('thema')) {
-            case '1': return HaeruCore.color(HaeruCore.baseJob(job)) || NO_BAR_COLOR;
+            case '1': return jobColor || NO_BAR_COLOR;
+            case THEME.PASTEL: return jobColor ? pastelOf(jobColor) : NO_BAR_COLOR;
             case '3': return HaeruCore.roleColor(HaeruCore.baseJob(job)) || NO_BAR_COLOR;
             case THEME.MINT_CHOCO: return mine ? '#0db9ab' : '#361e11';
             case THEME.RAINBOW: return mine ? `linear-gradient(to right, ${RAINBOW})` : '#EAEAEA';
