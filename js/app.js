@@ -294,9 +294,10 @@
         return 'cell_5';
     }
 
+    /** 숫자 → 사용자 지역 표기 (소수점은 ACT 값에서 알아낸다: HaeruCore.localNumber) */
     function addComma(value) {
         if (value == 'NaN' || value == undefined || value == Infinity || value == '--') return 0;
-        return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return HaeruCore.localNumber(value);
     }
 
     const isMine = (row) => row.Name === 'YOU' || row.petOwner === 'YOU';
@@ -545,8 +546,8 @@
             '<td class="cell_0 viewIcon"></td>' +
             `<td class="cell_1">${summary.title}<span class="ex"> / ${summary.zone}</span></td>` +
             `<td class="cell_5">${encounter.duration}</td>` +
-            `<td class="cell_2">${addComma(parseFloat(encounter.ENCDPS))}</td>` +
-            `<td class="cell_2">${addComma(parseFloat(encounter.ENCHPS))}</td>` +
+            `<td class="cell_2">${addComma(HaeruCore.num(encounter.ENCDPS))}</td>` +
+            `<td class="cell_2">${addComma(HaeruCore.num(encounter.ENCHPS))}</td>` +
             `<td class="cell_5">${addComma(count)}</td>` +
             '</tr></table><div class="barBg"></div><li class="divider"></li>';
         historyEntries.set(element, entry);
