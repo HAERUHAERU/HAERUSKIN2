@@ -8,6 +8,15 @@
 
 > 🚀 더 많은 기능이 필요하다면, 해루의 **[HaeruBoard](https://github.com/HAERUHAERU/HaeruBoard)** 오버레이 스킨을 사용해보세요.
 
+## 기능
+
+- **DPS · HPS · 즐겨찾기 탭**: 탭마다 보여 줄 열을 직접 고를 수 있어요
+- **전투 기록**: 끝난 전투를 모아 두고, 눌러서 다시 볼 수 있어요
+- **테마**: 소울 크리스탈(직업 색) · 파스텔(직업 색을 옅게) · 역할 · 민트초코 · 임금님의 ACT · 무지개
+- **그래프**: 바 · 그라데이션 · 언더라인
+- **그 밖의 설정**: 투명도, 글자 크기, 소환수 합산 · 분리, 이름 숨기기, 정수 · 소수, 한국어 · English
+- **버튼**: 스크린샷 저장, 전투 종료
+
 ## 설치 방법
 
 ACT에 [OverlayPlugin](https://github.com/OverlayPlugin/OverlayPlugin)이 설치되어 있어야 합니다.
@@ -24,32 +33,37 @@ https://haeruhaeru.github.io/HAERUSKIN2/
 
 영문 OverlayPlugin에서는 **New** → **Name** → **Preset**: Custom → **Type**: MiniParse → **OK** → **URL** 입니다.
 
+### OverlayPlugin에서 쓸 때: 주소 뒤에 `?HOST_PORT=ws://127.0.0.1/fake/`가 붙는 경우
+
+OverlayPlugin 오버레이 설정의 **오버레이를 ACTWebSocket으로 연결하기**가 켜져 있으면 OverlayPlugin이 주소 뒤에 이 값을 자동으로 붙입니다. OverlayPlugin이 데이터를 넘겨주는 통로라 정상입니다.
+
+- 아무것도 하지 않아도 됩니다. 붙은 값은 그대로 두세요.
+- 아래 "OverlayPlugin 밖에서 쓸 때"의 주소로 바꾸지 마세요. 그건 ACT 밖에서 쓰는 사람을 위한 것입니다.
+
+### OverlayPlugin 밖에서 쓸 때: 웹소켓 주소 직접 붙이기
+
+ACT의 OverlayPlugin 오버레이가 아닌 곳(IINACT · Browsingway, 일반 브라우저 등)에서 열 때만 해당합니다. 주소 뒤에 데이터를 보내 주는 웹소켓 서버 주소를 붙이세요. 서버가 쓰는 방식에 맞춰 하나만 고릅니다.
+
+| 주소 뒤에 붙일 것 | 쓰는 경우 |
+| --- | --- |
+| `?OVERLAY_WS=ws://127.0.0.1:10501/ws` | OverlayPlugin WSServer 방식 (IINACT도 지원) |
+| `?HOST_PORT=ws://127.0.0.1:10501` | 예전 ACTWebSocket 방식 |
+
+```
+https://haeruhaeru.github.io/HAERUSKIN2/?OVERLAY_WS=ws://127.0.0.1:10501/ws
+```
+
+서버 주소와 포트(`10501`)는 쓰는 서버 설정에 맞춰 바꾸세요.
+
 ## 업데이트 후 화면이 이상하면
 
 업데이트 직후 화면이 비거나 깨져 보이면 OverlayPlugin 오버레이 설정의 **새로고침** 버튼을 누르거나 ACT를 다시 켜 주세요. 저장한 설정은 그대로 남아 있습니다.
-
-## 기능
-
-- **DPS · HPS · 즐겨찾기 탭**: 탭마다 보여 줄 열을 직접 고를 수 있어요
-- **전투 기록**: 끝난 전투를 모아 두고, 눌러서 다시 볼 수 있어요
-- **테마**: 소울 크리스탈(직업 색) · 역할 · 민트초코 · 임금님의 ACT · 무지개
-- **그래프**: 바 · 그라데이션 · 언더라인
-- **그 밖의 설정**: 투명도, 글자 크기, 소환수 합산 · 분리, 이름 숨기기, 정수 · 소수, 한국어 · English
-- **버튼**: 스크린샷 저장, 전투 종료
 
 ## 유지보수
 
 - 직업 · 색 · 아이콘 · 계산 코드(`shared/`)는 HaeruBoard에서 만들어 복사합니다. 여기서 직접 고치지 말고 HaeruBoard에서 `pnpm skins:sync`를 실행하세요.
 - 배포할 때는 `index.html`에 있는 `?v=` 날짜(`YYYY-MM-DD`)를 모두 그날로 바꿉니다. 화면의 버전 표시도 이 값에서 나오고, 옛 파일이 캐시에 남아 새 파일과 섞이는 것을 막아 줍니다.
 - 빌드 없이 그대로 배포하는 순수 HTML · JavaScript입니다. OverlayPlugin 내장 브라우저(Chromium 95)에서 도는 문법만 씁니다.
-
-| 파일 | 하는 일 |
-| --- | --- |
-| `js/app.js` | 화면: 메뉴 · 설정 · 전투 표 · 전투 기록 |
-| `js/combat-rows.js` | 공용 코어의 계산 결과를 표의 한 줄로 바꿈 |
-| `js/lang.js` | 문구 · 테마 · 열 목록 |
-| `css/style.css` | 모양 (테마 · 그래프 · 투명도 포함) |
-| `shared/` | HaeruBoard에서 복사한 직업 데이터 · 아이콘 · 공용 코어 |
 
 ## 라이선스
 
