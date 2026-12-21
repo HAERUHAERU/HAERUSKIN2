@@ -2,6 +2,8 @@
 
 [한국어](./README.md) | **English**
 
+<img alt="image" src="https://github.com/user-attachments/assets/6368566f-e6c5-4c89-9f73-6b9c4466e642" />
+
 A meter skin for ACT OverlayPlugin in Final Fantasy XIV.
 It shows your party's DPS and HPS as simple rows, one per player.
 
@@ -29,6 +31,8 @@ You need [OverlayPlugin](https://github.com/OverlayPlugin/OverlayPlugin) install
 ```
 https://haeruhaeru.github.io/HAERUSKIN2/
 ```
+
+## Using it with WebSocket
 
 ### In OverlayPlugin: when `?HOST_PORT=ws://127.0.0.1/fake/` is added to the URL
 

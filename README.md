@@ -1,7 +1,8 @@
 # HAERUSKIN 2
-<img alt="image" src="https://github.com/user-attachments/assets/6368566f-e6c5-4c89-9f73-6b9c4466e642" />
 
 **한국어** | [English](./README.en.md)
+
+<img alt="image" src="https://github.com/user-attachments/assets/6368566f-e6c5-4c89-9f73-6b9c4466e642" />
 
 파이널판타지 14용 ACT OverlayPlugin 미터기 스킨입니다.
 파티의 DPS · HPS를 한 줄씩 간단하게 보여 줍니다.
@@ -32,6 +33,8 @@ https://haeruhaeru.github.io/HAERUSKIN2/
 ```
 
 영문 OverlayPlugin에서는 **New** → **Name** → **Preset**: Custom → **Type**: MiniParse → **OK** → **URL** 입니다.
+
+## 웹소켓으로 사용하는 방법
 
 ### OverlayPlugin에서 쓸 때: 주소 뒤에 `?HOST_PORT=ws://127.0.0.1/fake/`가 붙는 경우
 
